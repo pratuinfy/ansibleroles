@@ -1,0 +1,6 @@
+---
+- name: install httpd with role
+  hosts: all
+  become: yes
+  role:
+    - myrole

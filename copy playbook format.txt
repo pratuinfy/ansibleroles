@@ -1,0 +1,10 @@
+---
+- name: Ensure custom motd using copy
+  hosts: all
+  become: yes
+  tasks:
+    - name: Place custom message in /etc/motd
+      copy:
+        dest: /etc/motd
+        content: |
+          Welcome to the production server!

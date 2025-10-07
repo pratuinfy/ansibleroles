@@ -1,0 +1,60 @@
+role  websitecreate
+
+tasks/main.yml
+---
+# websitecreate role tasks
+
+- name: Install Apache
+  ansible.builtin.yum:
+    name: httpd
+    state: present
+
+- name: Copy static index.html to webserver
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    owner: apache
+    group: apache
+    mode: '0644'
+
+- name: Ensure Apache is started and enabled
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: yes
+  notify: restart apache
+
+
+#files/index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Welcome to Ansible Website</h1>
+    <p>This page is deployed using Ansible Role without Jinja2 template.</p>
+</body>
+</html>
+
+#handelrs/main.yaml
+
+---
+- name: restart apache
+  ansible.builtin.service:
+    name: httpd
+    state: restarted
+
+#meta/main.yaml
+
+---
+dependencies: []
+
+# call the role cete .yaml file
+#playbook call role-websitecreate
+---
+- hosts: webservers
+  become: yes
+  roles:
+    - websitecreate

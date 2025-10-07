@@ -1,0 +1,9 @@
+---
+- name: software installation
+  hosts: all
+  become: yes
+  tasks:
+    - name: httpd installation
+      yum:
+        name: httpd
+        state: present

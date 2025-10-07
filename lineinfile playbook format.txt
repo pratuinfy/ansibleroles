@@ -1,0 +1,10 @@
+---
+- name: Ensure a line exists in /etc/myfile
+  hosts: all
+  become: yes
+  tasks:
+    - name: Add custom message to /etc/myfile
+      lineinfile:
+        path: /etc/myfile
+        line: "Welcome to the server!"
+        create: yes

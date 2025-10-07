@@ -1,0 +1,24 @@
+---
+- name: Deploy a simple website
+  hosts: all
+  become: yes
+  tasks:
+
+    - name: Install httpd web server
+      yum:
+        name: httpd
+        state: present
+
+    - name: Ensure httpd is started and enabled
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Copy index.html
+      copy:
+        src: index.html        # file on your Ansible control node
+        dest: /var/www/html/index.html
+
+
+    
